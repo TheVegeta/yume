@@ -1,5 +1,7 @@
 export { Application, createApp } from "./application";
 export { Router } from "./router";
+export { cors } from "./cors";
+export type { CorsOptions } from "./cors";
 export type {
   ErrorHandler,
   Handler,

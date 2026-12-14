@@ -1,6 +1,6 @@
 # yume-server
 
-High-performance TypeScript HTTP framework on top of [uWebSockets.js](https://github.com/uNetworking/uWebSockets.js), with Express-like routing and middleware API.
+High-performance TypeScript HTTP framework on top of [uWebSockets.js](https://github.com/uNetworking/uWebSockets.js), with an Express-like routing and middleware API.
 
 ## Install
 
@@ -8,26 +8,104 @@ High-performance TypeScript HTTP framework on top of [uWebSockets.js](https://gi
 npm install yume-server uWebSockets.js
 ```
 
-## Quick start
+## Basic usage
 
 ```ts
 import { createApp } from "yume-server";
 
 const app = createApp();
 
-app.use((req, res, next) => {
-  console.log(req.method, req.path);
-  next();
-});
-
-app.get("/hello/:name", (req, res) => {
-  res.json({ hello: req.params.name });
+app.get("/", (req, res) => {
+  res.send("Hello from yume-server");
 });
 
 app.listen(3000, () => {
-  console.log("listening on http://localhost:3000");
+  console.log("Listening on http://localhost:3000");
 });
 ```
+
+## CORS
+
+```ts
+import { createApp, cors } from "yume-server";
+
+const app = createApp();
+
+app.use(cors()); // default: Access-Control-Allow-Origin: *
+
+// or with options
+app.use(
+  cors({
+    origin: "https://example.com",
+    methods: ["GET", "POST"],
+    credentials: true,
+  }),
+);
+```
+
+## Examples
+
+### Route params
+
+```ts
+app.get("/users/:id", (req, res) => {
+  res.json({ id: req.params.id });
+});
+```
+
+### Query params
+
+```ts
+app.get("/search", (req, res) => {
+  // GET /search?q=hello
+  res.json({ q: req.query.q });
+});
+```
+
+### Middleware
+
+```ts
+app.use((req, _res, next) => {
+  console.log(req.method, req.path);
+  next();
+});
+```
+
+### JSON response and status
+
+```ts
+app.post("/users", (req, res) => {
+  res.status(201).json({ ok: true });
+});
+```
+
+### Redirect
+
+```ts
+app.get("/old", (_req, res) => {
+  res.redirect("/new", 302);
+});
+```
+
+### Route-level middleware
+
+```ts
+const auth = (req, res, next) => {
+  const token = req.headers["authorization"];
+  if (!token) return res.status(401).json({ error: "Unauthorized" });
+  next();
+};
+
+app.get("/private", auth, (req, res) => {
+  res.json({ secret: true });
+});
+```
+
+## Notes
+
+- Express-inspired routing/middleware API.
+- Request body parsing is not included (add your own middleware).
+- Minimal API surface by design for speed.
 
 ## Benchmark
 
@@ -82,9 +160,3 @@ cd benchmark
 npm install
 npm run bench
 ```
-
-## Notes
-
-- Routing/middleware patterns inspired by Express.
-- Body parsing not included (add your own middleware).
-- API surface is minimal by design for speed.
