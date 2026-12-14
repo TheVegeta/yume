@@ -24,6 +24,9 @@ Thumbs.db
 .vscode/
 .idea/
 
+# Agent skills
+.agents/
+
 # TypeScript
 *.tsbuildinfo
 
