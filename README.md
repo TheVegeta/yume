@@ -88,6 +88,32 @@ app.post("/users", (req, res) => {
 });
 ```
 
+### Body parsing
+
+```ts
+import { createApp, bodyParser } from "yume-server";
+
+const app = createApp();
+app.use(bodyParser()); // JSON + urlencoded, 1mb limit
+
+app.post("/echo", (req, res) => {
+  res.json({ received: req.body });
+});
+```
+
+With options:
+
+```ts
+app.use(
+  bodyParser({
+    limit: 2 * 1024 * 1024, // 2mb
+    json: true,
+    urlencoded: true,
+    text: false,
+  }),
+);
+```
+
 ### Redirect
 
 ```ts
@@ -113,7 +139,7 @@ app.get("/private", auth, (req, res) => {
 ## Notes
 
 - Express-inspired routing/middleware API.
-- Request body parsing is not included (add your own middleware).
+- Built-in `bodyParser()` middleware for JSON/urlencoded/text bodies (size limit default 1mb).
 - Minimal API surface by design for speed.
 
 ## Benchmark
