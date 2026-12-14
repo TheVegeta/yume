@@ -1,4 +1,4 @@
-import type { Handler, NextFunction, Request, Response } from "./types";
+import type { Handler, NextFunction, Request, Response } from "../types";
 
 export interface BodyParserOptions {
   limit?: number; // bytes
@@ -51,7 +51,10 @@ export function bodyParser(options: BodyParserOptions = {}): Handler {
       (req.headers?.["content-type"] as string | undefined) || "",
     ).toLowerCase();
 
-    const wantsJson = enableJson && contentType.includes("application/json");
+    const wantsJson =
+      enableJson &&
+      (contentType.includes("application/json") ||
+        contentType.includes("+json"));
     const wantsUrlencoded =
       enableUrlencoded &&
       contentType.includes("application/x-www-form-urlencoded");

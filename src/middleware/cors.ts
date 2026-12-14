@@ -1,4 +1,4 @@
-import type { Handler, NextFunction, Request, Response } from "./types";
+import type { Handler, NextFunction, Request, Response } from "../types";
 
 export interface CorsOptions {
   origin?:

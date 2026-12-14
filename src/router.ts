@@ -22,7 +22,12 @@ function isStaticPath(path: string): boolean {
 export class Router {
   public stack: InternalLayer[] = [];
 
-  use(pathOrHandler: any, ...handlers: Handler[]): this {
+  use(...handlers: Handler[]): this;
+  use(path: string, ...handlers: Handler[]): this;
+  use(
+    pathOrHandler: string | Handler | Handler[],
+    ...handlers: Handler[]
+  ): this {
     let path: string;
     let hs: Handler[];
     if (
