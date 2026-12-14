@@ -45,7 +45,8 @@ function send(this: any, body?: any) {
       const hasCt = this.__uwex_has_ct;
       this.cork(() => {
         this.writeStatus(String(this.statusCode));
-        if (!hasCt) this.__origWriteHeader("content-type", "application/octet-stream");
+        if (!hasCt)
+          this.__origWriteHeader("content-type", "application/octet-stream");
         this.end(body);
       });
       return this;
@@ -56,7 +57,8 @@ function send(this: any, body?: any) {
   const hasCt = this.__uwex_has_ct;
   this.cork(() => {
     this.writeStatus(String(this.statusCode));
-    if (!hasCt) this.__origWriteHeader("content-type", "text/html; charset=utf-8");
+    if (!hasCt)
+      this.__origWriteHeader("content-type", "text/html; charset=utf-8");
     this.end(str);
   });
   return this;

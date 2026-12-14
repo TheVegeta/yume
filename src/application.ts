@@ -61,7 +61,9 @@ export class Application extends Router {
             }
           }
         }
-        try { (res as any).status(500).send("Internal Server Error"); } catch (e) {}
+        try {
+          (res as any).status(500).send("Internal Server Error");
+        } catch (e) {}
         return;
       }
 
@@ -81,7 +83,10 @@ export class Application extends Router {
         if (layer._all) {
           // global middleware (path "/") matches everything; no params
           (req as any).params = {};
-        } else if ((layer as any)._static && (layer as any)._static === pathToTest) {
+        } else if (
+          (layer as any)._static &&
+          (layer as any)._static === pathToTest
+        ) {
           // static route: exact path match, no regex
           (req as any).params = {};
         } else {
@@ -107,7 +112,9 @@ export class Application extends Router {
         return;
       }
 
-      try { (res as any).status(404).send("Not Found"); } catch (e) {}
+      try {
+        (res as any).status(404).send("Not Found");
+      } catch (e) {}
     };
 
     const runNextHandler = (e?: any) => {
@@ -124,7 +131,8 @@ export class Application extends Router {
         if (isErr) continue;
         try {
           const maybe = fn(req, res, runNextHandler);
-          if (maybe && typeof maybe.then === "function") (maybe as Promise<any>).catch(runNextHandler);
+          if (maybe && typeof maybe.then === "function")
+            (maybe as Promise<any>).catch(runNextHandler);
         } catch (e2) {
           next(e2);
           return;

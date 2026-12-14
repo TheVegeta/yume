@@ -20,12 +20,16 @@ function parseQuery(qs: string): Record<string, string | string[]> {
     }
     if (k.indexOf("+") >= 0) k = k.replace(/\+/g, " ");
     if (k.indexOf("%") >= 0) {
-      try { k = decodeURIComponent(k); } catch (e) {}
+      try {
+        k = decodeURIComponent(k);
+      } catch (e) {}
     }
     if (v.length > 0) {
       if (v.indexOf("+") >= 0) v = v.replace(/\+/g, " ");
       if (v.indexOf("%") >= 0) {
-        try { v = decodeURIComponent(v); } catch (e) {}
+        try {
+          v = decodeURIComponent(v);
+        } catch (e) {}
       }
     }
     const prev = query[k];
@@ -36,7 +40,11 @@ function parseQuery(qs: string): Record<string, string | string[]> {
   return query;
 }
 
-export function createRequest(uReq: HttpRequest, _uRes: any, app: any): Request {
+export function createRequest(
+  uReq: HttpRequest,
+  _uRes: any,
+  app: any,
+): Request {
   const req: any = uReq;
   const method = (uReq as any).getMethod().toUpperCase();
   const path = (uReq as any).getUrl() || "/";

@@ -10,7 +10,13 @@ type InternalLayer = RouteLayer & {
 };
 
 function isStaticPath(path: string): boolean {
-  return path.length > 0 && path.indexOf(":") === -1 && path.indexOf("*") === -1 && path.indexOf("?") === -1 && path.indexOf("(") === -1;
+  return (
+    path.length > 0 &&
+    path.indexOf(":") === -1 &&
+    path.indexOf("*") === -1 &&
+    path.indexOf("?") === -1 &&
+    path.indexOf("(") === -1
+  );
 }
 
 export class Router {
@@ -71,15 +77,48 @@ export class Router {
     });
   }
 
-  get(path: string, ...handlers: Handler[]) { this.addRoute("GET", path, handlers); return this; }
-  post(path: string, ...handlers: Handler[]) { this.addRoute("POST", path, handlers); return this; }
-  put(path: string, ...handlers: Handler[]) { this.addRoute("PUT", path, handlers); return this; }
-  delete(path: string, ...handlers: Handler[]) { this.addRoute("DELETE", path, handlers); return this; }
-  patch(path: string, ...handlers: Handler[]) { this.addRoute("PATCH", path, handlers); return this; }
-  options(path: string, ...handlers: Handler[]) { this.addRoute("OPTIONS", path, handlers); return this; }
-  head(path: string, ...handlers: Handler[]) { this.addRoute("HEAD", path, handlers); return this; }
-  trace(path: string, ...handlers: Handler[]) { this.addRoute("TRACE", path, handlers); return this; }
-  connect(path: string, ...handlers: Handler[]) { this.addRoute("CONNECT", path, handlers); return this; }
-  query(path: string, ...handlers: Handler[]) { this.addRoute("QUERY", path, handlers); return this; }
-  all(path: string, ...handlers: Handler[]) { this.addRoute("ALL", path, handlers); return this; }
+  get(path: string, ...handlers: Handler[]) {
+    this.addRoute("GET", path, handlers);
+    return this;
+  }
+  post(path: string, ...handlers: Handler[]) {
+    this.addRoute("POST", path, handlers);
+    return this;
+  }
+  put(path: string, ...handlers: Handler[]) {
+    this.addRoute("PUT", path, handlers);
+    return this;
+  }
+  delete(path: string, ...handlers: Handler[]) {
+    this.addRoute("DELETE", path, handlers);
+    return this;
+  }
+  patch(path: string, ...handlers: Handler[]) {
+    this.addRoute("PATCH", path, handlers);
+    return this;
+  }
+  options(path: string, ...handlers: Handler[]) {
+    this.addRoute("OPTIONS", path, handlers);
+    return this;
+  }
+  head(path: string, ...handlers: Handler[]) {
+    this.addRoute("HEAD", path, handlers);
+    return this;
+  }
+  trace(path: string, ...handlers: Handler[]) {
+    this.addRoute("TRACE", path, handlers);
+    return this;
+  }
+  connect(path: string, ...handlers: Handler[]) {
+    this.addRoute("CONNECT", path, handlers);
+    return this;
+  }
+  query(path: string, ...handlers: Handler[]) {
+    this.addRoute("QUERY", path, handlers);
+    return this;
+  }
+  all(path: string, ...handlers: Handler[]) {
+    this.addRoute("ALL", path, handlers);
+    return this;
+  }
 }
