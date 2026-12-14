@@ -23,9 +23,8 @@ function resolveOrigin(
   originOpt: CorsOptions["origin"],
   requestOrigin: string | undefined,
 ): string | undefined {
-  if (originOpt === undefined || originOpt === "*" || originOpt === true) {
-    return requestOrigin || "*";
-  }
+  if (originOpt === undefined || originOpt === "*") return "*";
+  if (originOpt === true) return requestOrigin || "*";
   if (originOpt === false) return undefined;
   if (typeof originOpt === "string") return originOpt;
   if (Array.isArray(originOpt)) {
@@ -42,6 +41,16 @@ function resolveOrigin(
 }
 
 export function cors(options: CorsOptions = {}): Handler {
+  if (
+    options.credentials &&
+    (options.origin === undefined ||
+      options.origin === "*" ||
+      options.origin === false)
+  ) {
+    throw new Error(
+      'cors: credentials requires a specific origin, origin: true, an allowlist, or a function (not "*" / default / false)',
+    );
+  }
   const methods =
     toHeaderValue(options.methods) || "GET,HEAD,PUT,PATCH,POST,DELETE";
   const allowedHeaders = toHeaderValue(options.allowedHeaders);
@@ -57,6 +66,12 @@ export function cors(options: CorsOptions = {}): Handler {
     const requestOrigin =
       (req.headers?.origin as string | undefined) || undefined;
     const origin = resolveOrigin(options.origin, requestOrigin);
+
+    if (options.credentials && origin === "*") {
+      throw new Error(
+        'cors: credentials cannot be used with origin "*" or default wildcard; set a specific origin or origin: true',
+      );
+    }
 
     if (origin) {
       res.set("Access-Control-Allow-Origin", origin);

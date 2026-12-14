@@ -41,7 +41,16 @@ app.use(
     credentials: true,
   }),
 );
+
+// reflect request Origin (use with credentials)
+app.use(cors({ origin: true, credentials: true }));
 ```
+
+Notes:
+
+- default `origin` is `"*"` (wildcard).
+- `origin: true` reflects the request `Origin`.
+- `credentials: true` requires an explicit origin strategy (not wildcard/default).
 
 ## Examples
 
